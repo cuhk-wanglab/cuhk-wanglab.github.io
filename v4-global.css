@@ -87,7 +87,7 @@ button, input, select { font: inherit; }
 .page-hero::before { width: min(72vw, 980px); aspect-ratio: 1; right: -18vw; top: -48%; }
 .page-hero::after { width: min(88vw, 1200px); aspect-ratio: 1; right: -20vw; top: -17%; }
 .hero-glow { position: absolute; z-index: -1; top: 34%; right: 9%; width: 380px; height: 380px; border-radius: 50%; background: rgba(150, 40, 150, .10); filter: blur(110px); }
-.page-hero .hero-tissue { position: absolute; z-index: -1; top: 2%; right: -2.5%; height: 94%; max-width: 60vw; aspect-ratio: 4 / 3; background: url("/assets/hero-tissue.webp") right center / contain no-repeat; mix-blend-mode: screen; opacity: .78; pointer-events: none; }
+.page-hero .hero-tissue { position: absolute; z-index: -1; top: 2%; right: -2.5%; height: 94%; max-width: 60vw; aspect-ratio: 4 / 3; background: url("/assets/hero-tissue-gold.webp") right center / contain no-repeat; mix-blend-mode: screen; opacity: .78; pointer-events: none; }
 .hero-content { width: min(100%, calc(var(--max) + var(--gutter) * 2)); margin-inline: auto; padding: 86px var(--gutter) 62px; }
 .hero-kicker, .section-label, .theme-index, .journal-line, .footer-kicker, .eyebrow { font-size: 13px; font-weight: 680; letter-spacing: .145em; line-height: 1.4; text-transform: uppercase; }
 .hero-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 26px 4px; color: #b4c0c8; font-size: 13px; letter-spacing: .145em; }

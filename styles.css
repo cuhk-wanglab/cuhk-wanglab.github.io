@@ -52,7 +52,7 @@ button { font: inherit; }
 .hero::before { width: min(72vw, 980px); aspect-ratio: 1; right: -18vw; top: -48%; }
 .hero::after { width: min(88vw, 1200px); aspect-ratio: 1; right: -20vw; top: -17%; }
 .hero-glow { position: absolute; z-index: -1; top: 34%; right: 9%; width: 380px; height: 380px; border-radius: 50%; background: rgba(150, 40, 150, .10); filter: blur(110px); }
-.hero-tissue { position: absolute; z-index: -1; top: 2%; right: -2.5%; height: 94%; max-width: 62vw; aspect-ratio: 4 / 3; background: url("/assets/hero-tissue.webp") right center / contain no-repeat; mix-blend-mode: screen; opacity: .78; pointer-events: none; }
+.hero-tissue { position: absolute; z-index: -1; top: 2%; right: -2.5%; height: 94%; max-width: 62vw; aspect-ratio: 4 / 3; background: url("/assets/hero-tissue-gold.webp") right center / contain no-repeat; mix-blend-mode: screen; opacity: .78; pointer-events: none; }
 .hero-header {
   position: absolute;
   z-index: 10;
