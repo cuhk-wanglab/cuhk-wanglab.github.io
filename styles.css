@@ -101,8 +101,8 @@ button { font: inherit; }
 .hero h1 .accent-line { margin-top: .035em; padding-bottom: .12em; }
 .hero-copy { max-width: 540px; margin: 34px 0 0 5px; color: #c2c9ce; font-size: clamp(17px, 1.25vw, 19px); font-weight: 400; line-height: 1.62; }
 .hero-cue { position: absolute; right: var(--gutter); bottom: 31px; display: inline-flex; align-items: center; gap: 15px; color: #b7c2c9; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
-.hero-cta { display: inline-flex; align-items: center; gap: 14px; margin: 40px 0 0 5px; padding: 11px 13px 11px 26px; border: 1px solid rgba(199, 123, 216, .42); border-radius: 999px; background: rgba(199, 123, 216, .045); color: #eef2f4; font-size: 12px; font-weight: 600; letter-spacing: .12em; line-height: 1.45; text-decoration: none; text-transform: uppercase; transition: border-color .3s ease, background-color .3s ease, color .3s ease, box-shadow .3s ease; }
-.hero-cta-icon { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: rgba(199, 123, 216, .16); color: #e3b6ee; font-size: 12.5px; letter-spacing: 0; transition: transform .22s ease, background-color .3s ease, color .3s ease; }
+.hero-cta { display: inline-flex; align-items: center; gap: 15px; margin: 40px 0 0 5px; padding: 13px 15px 13px 30px; border: 1px solid rgba(199, 123, 216, .42); border-radius: 999px; background: rgba(199, 123, 216, .045); color: #eef2f4; font-size: 17px; font-weight: 600; letter-spacing: .1em; line-height: 1.45; text-decoration: none; text-transform: uppercase; transition: border-color .3s ease, background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.hero-cta-icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: rgba(199, 123, 216, .16); color: #e3b6ee; font-size: 14px; letter-spacing: 0; transition: transform .22s ease, background-color .3s ease, color .3s ease; }
 .hero-cta:hover, .hero-cta:focus-visible { border-color: rgba(199, 123, 216, .82); background: rgba(199, 123, 216, .105); color: #fff; box-shadow: 0 18px 46px -24px rgba(117, 15, 109, .95); }
 .hero-cta:hover .hero-cta-icon, .hero-cta:focus-visible .hero-cta-icon { background: rgba(199, 123, 216, .3); color: #f6e4fb; transform: translate(2px, -2px); }
 .hero-cue span:last-child { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; color: white; font-size: 16px; }
@@ -241,7 +241,7 @@ button { font: inherit; }
   .hero h1 { font-size: clamp(42px, 11.2vw, 58px); letter-spacing: -.032em; line-height: 1.06; }
   .hero h1 .accent-line { max-width: 10.5ch; }
   .hero-copy { max-width: 390px; margin: 26px 0 0 2px; font-size: 17px; }
-  .hero-cta { gap: 12px; margin: 30px 0 0 2px; padding: 10px 11px 10px 20px; font-size: 11px; letter-spacing: .12em; }
+  .hero-cta { gap: 9px; margin: 30px 0 0 2px; padding: 9px 8px 9px 15px; font-size: 12px; letter-spacing: .09em; }
   .hero-cta-icon { width: 24px; height: 24px; font-size: 12px; }
   .hero-cue { right: 22px; bottom: 21px; font-size: 11px; gap: 11px; }
   .hero-cue span:last-child { width: 32px; height: 32px; font-size: 16px; }
