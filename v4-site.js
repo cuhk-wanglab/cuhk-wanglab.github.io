@@ -25,8 +25,15 @@ function externalLink(url, label, className = "") {
   return link;
 }
 
+// Bump DATA_VERSION whenever anything under /data changes. GitHub Pages serves
+// JSON with a long max-age, so a ?v= on the stylesheet alone never refreshes
+// content data. The version is appended to every data request and the cache is
+// bypassed, which makes content edits land immediately.
+const DATA_VERSION = "20261203-1";
+
 async function readJSON(path) {
-  const response = await fetch(path);
+  const separator = path.includes("?") ? "&" : "?";
+  const response = await fetch(`${path}${separator}v=${DATA_VERSION}`, { cache: "no-store" });
   if (!response.ok) throw new Error(`Could not load ${path}`);
   return response.json();
 }
