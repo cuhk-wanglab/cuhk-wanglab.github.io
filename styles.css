@@ -10,9 +10,9 @@
    Type system — one family, three weights, one stepped scale on every page.
 
    Weights    400 body copy · 500 navigation & UI · 600 headings & labels
-   Tracking   display -.032em · h2 -.025em · h3 -.018em · h4 -.014em
+   Tracking   display -.032em · statement -.022em · h3 -.018em · h4 -.014em
               body/labels 0 · uppercase micro-labels +.12em
-   Scale      display 108 · h1 76 · h2 60 · h3 42 · h4 30 · h5 23
+   Scale      display 108 · statement 48 · chapter 36 · card 26 · h5 23
               lead 19 · body 16 · small 15 · xs 14 · meta 12.5 · label 12
    Rhythm     display 1.06 · headings 1.1-1.22 · body 1.6-1.68
    ========================================================================= */
@@ -118,20 +118,20 @@ button { font: inherit; }
 .research-intro { display: grid; grid-template-columns: minmax(180px, .72fr) minmax(0, 2fr); gap: clamp(42px, 8vw, 120px); align-items: start; }
 .section-label { display: flex; gap: 12px; align-items: baseline; margin: 9px 0 0; color: var(--muted); }
 .section-label span { color: var(--accent); font-variant-numeric: tabular-nums; }
-.research-intro h2 { max-width: 960px; margin: 0; font-size: clamp(36px, 4.2vw, 60px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; text-wrap: pretty; }
+.research-intro h2 { max-width: 960px; margin: 0; font-size: clamp(32px, 3.3vw, 48px); font-weight: 600; letter-spacing: -.022em; line-height: 1.12; text-wrap: pretty; }
 .research-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 55px); margin: 83px 0 0 calc((100% - var(--gutter) * 2) * .265); border-top: 1px solid var(--line); }
 .theme { padding-top: 23px; }
 .theme-index { margin: 0 0 20px; color: var(--accent-light); font-size: 12px; }
-.theme h3 { margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 600; letter-spacing: -.014em; line-height: 1.22; }
-.theme > p:last-child { max-width: 330px; margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-.section-link, .join-link { display: inline-flex; align-items: center; gap: 10px; color: #f5f6f5; font-size: 14px; font-weight: 400; text-decoration: none; }
+.theme h3 { margin: 0; font-size: clamp(22px, 1.9vw, 27px); font-weight: 600; letter-spacing: -.014em; line-height: 1.24; }
+.theme > p:last-child { max-width: 350px; margin: 13px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.section-link, .join-link { display: inline-flex; align-items: center; gap: 10px; color: #f5f6f5; font-size: 15px; font-weight: 400; text-decoration: none; }
 .section-link span, .join-link span { color: var(--accent-light); transition: transform .16s ease; }
 .section-link:hover span, .join-link:hover span, .section-link:focus-visible span, .join-link:focus-visible span { transform: translate(3px, -2px); }
 .research-section > .content-width > .section-link { margin: 48px 0 0 calc((100% - var(--gutter) * 2) * .265); }
 
 .culture-section { background: var(--night); }
 .culture-layout { display: grid; grid-template-columns: minmax(180px, .72fr) minmax(0, 2fr); gap: clamp(42px, 8vw, 120px); align-items: start; }
-.culture-copy h2 { max-width: 950px; margin: 0; font-size: clamp(36px, 4.2vw, 60px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; text-wrap: pretty; }
+.culture-copy h2 { max-width: 950px; margin: 0; font-size: clamp(32px, 3.3vw, 48px); font-weight: 600; letter-spacing: -.022em; line-height: 1.12; text-wrap: pretty; }
 .culture-bottom { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-top: 39px; }
 .culture-bottom p { max-width: 480px; margin: 0; color: var(--muted); font-size: 15px; }
 .join-link { flex: 0 0 auto; padding-bottom: 7px; border-bottom: 1px solid rgba(199, 123, 216, .55); }
@@ -251,12 +251,12 @@ button { font: inherit; }
   .section-pad { padding-block: 78px; }
   .research-intro { gap: 22px; }
   .section-label { margin-top: 0; font-size: 11px; }
-  .research-intro h2, .culture-copy h2 { font-size: clamp(30px, 8.4vw, 42px); }
+  .research-intro h2, .culture-copy h2 { font-size: clamp(27px, 7.6vw, 38px); }
   .research-themes { grid-template-columns: 1fr; gap: 0; margin-top: 46px; }
   .theme { padding: 19px 0 23px; border-bottom: 1px solid var(--line); }
   .theme-index { margin-bottom: 12px; }
-  .theme h3 { font-size: clamp(21px, 6vw, 26px); }
-  .theme > p:last-child { margin-top: 9px; font-size: 14px; }
+  .theme h3 { font-size: clamp(20px, 5.8vw, 25px); }
+  .theme > p:last-child { margin-top: 9px; font-size: 15.5px; }
   .research-section > .content-width > .section-link { margin-top: 31px; }
   .culture-layout { gap: 23px; }
   .culture-bottom { display: grid; justify-items: start; gap: 23px; margin-top: 26px; }
