@@ -231,7 +231,7 @@ button, input, select { font: inherit; }
 .publication-archive-heading { display: grid; grid-template-columns: minmax(170px, .72fr) minmax(0, 2fr); gap: clamp(38px, 8vw, 120px); align-items: end; margin-bottom: 42px; }
 .publication-archive-heading h2 { margin: 0; font-size: clamp(36px, 4.2vw, 60px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
 .publication-controls { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px; align-items: end; margin: 0 0 25px; }
-.field-label { display: grid; gap: 8px; color: var(--faint); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.field-label { display: grid; gap: 9px; color: var(--faint); font-size: 17px; font-weight: 600; letter-spacing: .1em; line-height: 1.45; text-transform: uppercase; }
 .publication-search, .publication-year-select { width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 0; background: #0a1925; color: var(--ink); font-size: 14px; letter-spacing: normal; text-transform: none; }
 .publication-search::placeholder { color: #9ba8b1; opacity: 1; }
 .publication-search:focus-visible, .publication-year-select:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
@@ -413,7 +413,7 @@ button, input, select { font: inherit; }
   .section-pad { padding-block: 78px; }
   .section-label { font-size: 17px; }
   .theme-number { gap: 4px 10px; font-size: 15px; letter-spacing: .09em; }
-  .chapter-related-title, .pi-career-title, .contact-block h2, .funded-role-heading, .join-section-label, .eyebrow { font-size: 16px; letter-spacing: .09em; }
+  .chapter-related-title, .pi-career-title, .contact-block h2, .funded-role-heading, .join-section-label, .eyebrow, .field-label { font-size: 16px; letter-spacing: .09em; }
   .section-heading { font-size: clamp(27px, 7.6vw, 38px); }
   .research-index { padding-block: 55px; }
   .research-index-head { gap: 19px; margin-bottom: 27px; }
