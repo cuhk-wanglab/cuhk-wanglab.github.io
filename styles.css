@@ -116,15 +116,15 @@ button { font: inherit; }
 .section-pad { padding-block: clamp(92px, 11.5vw, 160px); }
 .research-section { background: linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%); }
 .research-intro { display: grid; grid-template-columns: minmax(180px, .72fr) minmax(0, 2fr); gap: clamp(42px, 8vw, 120px); align-items: start; }
-.section-label { display: flex; gap: 12px; align-items: baseline; margin: 9px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .14em; }
+.section-label { display: flex; gap: 12px; align-items: baseline; margin: 9px 0 0; color: var(--muted); font-size: 17px; letter-spacing: .1em; }
 .section-label span { color: var(--accent); font-variant-numeric: tabular-nums; }
 .research-intro h2 { max-width: 960px; margin: 0; font-size: clamp(32px, 3.3vw, 48px); font-weight: 600; letter-spacing: -.022em; line-height: 1.12; text-wrap: pretty; }
 .research-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 55px); margin: 83px 0 0 calc((100% - var(--gutter) * 2) * .265); border-top: 1px solid var(--line); }
 .theme { padding-top: 23px; }
-.theme-index { margin: 0 0 20px; color: var(--accent-light); font-size: 13px; }
+.theme-index { margin: 0 0 20px; color: var(--accent-light); font-size: 17px; letter-spacing: .1em; }
 .theme h3 { margin: 0; font-size: clamp(22px, 1.9vw, 27px); font-weight: 600; letter-spacing: -.014em; line-height: 1.24; }
 .theme > p:last-child { max-width: 360px; margin: 13px 0 0; color: var(--muted); font-size: 17px; line-height: 1.58; }
-.section-link, .join-link { display: inline-flex; align-items: center; gap: 10px; color: #f5f6f5; font-size: 15px; font-weight: 400; text-decoration: none; }
+.section-link, .join-link { display: inline-flex; align-items: center; gap: 11px; color: #f5f6f5; font-size: 17px; font-weight: 400; text-decoration: none; }
 .section-link span, .join-link span { color: var(--accent-light); transition: transform .16s ease; }
 .section-link:hover span, .join-link:hover span, .section-link:focus-visible span, .join-link:focus-visible span { transform: translate(3px, -2px); }
 .research-section > .content-width > .section-link { margin: 48px 0 0 calc((100% - var(--gutter) * 2) * .265); }
@@ -250,7 +250,7 @@ button { font: inherit; }
   .group-figure figcaption { padding-inline: 16px; font-size: 11px; letter-spacing: .12em; }
   .section-pad { padding-block: 78px; }
   .research-intro { gap: 22px; }
-  .section-label { margin-top: 0; font-size: 13px; }
+  .section-label { margin-top: 0; font-size: 17px; }
   .research-intro h2, .culture-copy h2 { font-size: clamp(27px, 7.6vw, 38px); }
   .research-themes { grid-template-columns: 1fr; gap: 0; margin-top: 46px; }
   .theme { padding: 19px 0 23px; border-bottom: 1px solid var(--line); }
