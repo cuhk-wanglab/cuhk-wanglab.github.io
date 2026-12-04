@@ -613,13 +613,10 @@ function renderPublicationsPage(data) {
   content.id = "page-content";
 
   const featuredSection = el("section", "section-pad publication-featured");
-  featuredSection.setAttribute("aria-labelledby", "featured-publications-title");
+  featuredSection.setAttribute("aria-label", "Featured research");
   const featuredInner = el("div", "content-width");
   const featureHead = el("div", "publication-feature-heading");
   featureHead.append(sectionLabel("01", "Featured research"));
-  const featureTitle = el("h2", "", "Selected work from the publication record.");
-  featureTitle.id = "featured-publications-title";
-  featureHead.append(featureTitle);
   const featureList = el("ol", "publication-highlight-list");
   const recordByDoi = new Map(records.map((record) => [record.doi, record]));
   featuredResearchDoiOrder.forEach((doi) => {
@@ -631,13 +628,10 @@ function renderPublicationsPage(data) {
   content.append(featuredSection);
 
   const archive = el("section", "section-pad publication-archive");
-  archive.setAttribute("aria-labelledby", "publication-archive-title");
+  archive.setAttribute("aria-label", "Complete archive");
   const archiveInner = el("div", "content-width");
   const archiveHead = el("div", "publication-archive-heading");
   archiveHead.append(sectionLabel("02", "Complete archive"));
-  const archiveTitle = el("h2", "", "Published work, by year.");
-  archiveTitle.id = "publication-archive-title";
-  archiveHead.append(archiveTitle);
   const controls = el("div", "publication-controls");
   const searchLabel = el("label", "field-label", "Search publications");
   const search = el("input", "publication-search");
