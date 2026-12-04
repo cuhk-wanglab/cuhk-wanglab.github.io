@@ -174,7 +174,7 @@ const heroCopy = {
     intro: "Published work from the Wang Lab across skeletal muscle biology, regeneration, aging and related methods.",
   },
   news: {
-    lines: ["News &", "Updates"],
+    lines: ["News & Updates"],
     kicker: "Wang Lab · News archive",
     cue: "Browse the archive",
     intro: "Research, events and milestones from the Wang Lab community.",
