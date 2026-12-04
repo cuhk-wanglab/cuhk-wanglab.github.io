@@ -442,13 +442,10 @@ function renderPeoplePage(people, site) {
   content.append(piSection);
 
   const membersSection = el("section", "section-pad members-section");
-  membersSection.setAttribute("aria-labelledby", "members-title");
+  membersSection.setAttribute("aria-label", "Current members");
   const membersInner = el("div", "content-width");
   const membersHead = el("div", "members-heading");
   membersHead.append(sectionLabel("02", "Current members"));
-  const membersTitle = el("h2", "", "The people advancing the work.");
-  membersTitle.id = "members-title";
-  membersHead.append(membersTitle);
   membersInner.append(membersHead);
 
   const groups = new Map();
