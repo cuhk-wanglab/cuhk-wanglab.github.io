@@ -433,20 +433,11 @@ function renderMember(person) {
 function renderPeoplePage(people, site) {
   const content = el("div", "page-content");
   content.id = "page-content";
-  const intro = el("section", "section-pad people-intro content-width");
-  intro.setAttribute("aria-labelledby", "people-intro-title");
-  intro.append(sectionLabel("01", "Our community"));
-  const introCopy = el("div");
-  const introTitle = el("h2", "section-heading", "Researchers working across muscle biology.");
-  introTitle.id = "people-intro-title";
-  introCopy.append(introTitle, el("p", "lede", "The Wang Lab research community at The Chinese University of Hong Kong brings together researchers, trainees and staff working across skeletal muscle biology."));
-  intro.append(introCopy);
-  content.append(intro);
 
   const piSection = el("section", "section-pad pi-section");
   piSection.setAttribute("aria-labelledby", "pi-title");
   const piInner = el("div", "content-width");
-  piInner.append(sectionLabel("02", "Principal Investigator"), renderPrincipalInvestigator(people.principal_investigator, site));
+  piInner.append(sectionLabel("01", "Principal Investigator"), renderPrincipalInvestigator(people.principal_investigator, site));
   piSection.append(piInner);
   content.append(piSection);
 
@@ -454,7 +445,7 @@ function renderPeoplePage(people, site) {
   membersSection.setAttribute("aria-labelledby", "members-title");
   const membersInner = el("div", "content-width");
   const membersHead = el("div", "members-heading");
-  membersHead.append(sectionLabel("03", "Current members"));
+  membersHead.append(sectionLabel("02", "Current members"));
   const membersTitle = el("h2", "", "The people advancing the work.");
   membersTitle.id = "members-title";
   membersHead.append(membersTitle);
@@ -482,7 +473,7 @@ function renderPeoplePage(people, site) {
   alumniSection.setAttribute("aria-labelledby", "alumni-title");
   const alumniInner = el("div", "content-width");
   const alumniHead = el("div", "alumni-heading");
-  alumniHead.append(sectionLabel("04", "Alumni"));
+  alumniHead.append(sectionLabel("03", "Alumni"));
   const alumniTitle = el("h2", "", "Former members of the lab.");
   alumniTitle.id = "alumni-title";
   alumniHead.append(alumniTitle);
