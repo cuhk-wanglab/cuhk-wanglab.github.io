@@ -322,13 +322,8 @@ function renderResearchPage(research, publicationData) {
   const content = el("div", "page-content");
   content.id = "page-content";
   const index = el("section", "research-index");
-  index.setAttribute("aria-labelledby", "research-index-title");
+  index.setAttribute("aria-label", "Research sequence");
   const indexInner = el("div", "content-width");
-  const indexHead = el("div", "research-index-head");
-  indexHead.append(sectionLabel("01", "Research sequence"));
-  const indexTitle = el("h2", "", "Questions from muscle biology to regeneration and aging.");
-  indexTitle.id = "research-index-title";
-  indexHead.append(indexTitle);
   const sequence = el("ol", "research-sequence");
   const targets = ["muscle-stem-cells", "muscle-stem-cells", "muscle-stem-cells", "muscle-aging", "senescence-niche", "genome-regulation", "computation-intervention", "computation-intervention"];
   research.sequence.forEach((stage, indexNumber) => {
@@ -336,12 +331,10 @@ function renderResearchPage(research, publicationData) {
     const link = el("a", "research-sequence-link", undefined);
     link.href = `#${targets[indexNumber] || targets[targets.length - 1]}`;
     link.append(el("span", "research-sequence-label", stage));
-    const arrow = el("span", "research-sequence-arrow", indexNumber === research.sequence.length - 1 ? "" : "→");
-    arrow.setAttribute("aria-hidden", "true");
-    item.append(link, arrow);
+    item.append(link);
     sequence.append(item);
   });
-  indexInner.append(indexHead, sequence);
+  indexInner.append(sequence);
   index.append(indexInner);
   content.append(index);
   const publicationMap = new Map((publicationData.publications || []).map((record) => [record.id, record]));

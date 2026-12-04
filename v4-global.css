@@ -122,14 +122,11 @@ button, input, select { font: inherit; }
 
 /* Research story */
 .research-index { padding-block: 62px 66px; background: var(--night-2); }
-.research-index-head { display: grid; grid-template-columns: minmax(max-content, .72fr) minmax(0, 2fr); gap: clamp(36px, 8vw, 120px); align-items: start; margin-bottom: 38px; }
-.research-index-head h2 { max-width: 850px; margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 600; letter-spacing: -.014em; line-height: 1.22; }
 .research-sequence { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.research-sequence-item { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 16px 17px 0; border-bottom: 1px solid var(--line); }
+.research-sequence-item { display: flex; min-width: 0; align-items: center; padding: 17px 16px 17px 0; border-bottom: 1px solid var(--line); }
 .research-sequence-link { display: flex; min-width: 0; align-items: baseline; gap: 11px; color: #dfe6e9; font-size: 17px; line-height: 1.6; text-decoration: none; }
 .research-sequence-label { text-wrap: balance; }
 .research-sequence-link:hover .research-sequence-label, .research-sequence-link:focus-visible .research-sequence-label { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-.research-sequence-arrow { color: var(--faint); font-size: 15px; }
 .research-chapter { padding-block: clamp(88px, 11vw, 152px); background: var(--night); }
 .research-chapter:nth-of-type(even) { background: #0a1721; }
 .research-chapter-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 8vw, 112px); align-items: center; }
@@ -353,16 +350,11 @@ button, input, select { font: inherit; }
 
 :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
 
-/* The index label column is sized to its content so "01 Research sequence" never
-   breaks into two lines; below 1100px the head stacks. The four-column stage list
-   only keeps every label (except the long "Cellular and molecular mechanisms" one)
-   on a single line from 1300px up, so it drops to two columns earlier. */
+/* The four-column stage list only keeps every label (except the long
+   "Cellular and molecular mechanisms" one) on a single line from 1300px up,
+   so it drops to two columns earlier. */
 @media (max-width: 1300px) {
   .research-sequence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 1100px) {
-  .research-index-head { grid-template-columns: 1fr; gap: 21px; }
 }
 
 @media (max-width: 1000px) {
@@ -426,10 +418,8 @@ button, input, select { font: inherit; }
   .chapter-related-title, .pi-career-title, .contact-block h2, .funded-role-heading, .join-section-label, .eyebrow, .field-label { font-size: 16px; letter-spacing: .09em; }
   .section-heading { font-size: clamp(27px, 7.6vw, 38px); }
   .research-index { padding-block: 55px; }
-  .research-index-head { gap: 19px; margin-bottom: 27px; }
-  .research-index-head h2 { font-size: clamp(21px, 6vw, 26px); }
   .research-sequence { grid-template-columns: 1fr 1fr; }
-  .research-sequence-item { gap: 6px; padding-right: 8px; }
+  .research-sequence-item { padding-right: 8px; }
   .research-sequence-link { gap: 8px; font-size: 14px; }
   .research-chapter { padding-block: 76px; }
   .research-chapter-inner { grid-template-columns: 1fr; gap: 30px; }
