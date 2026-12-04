@@ -264,9 +264,9 @@ button, input, select { font: inherit; }
 
 /* Funded projects */
 .funded-archive { background: var(--night); }
-.funded-archive-heading, .lab-life-heading { display: grid; grid-template-columns: minmax(170px, .72fr) minmax(0, 2fr); gap: clamp(38px, 8vw, 120px); align-items: start; margin-bottom: 58px; }
-.funded-archive-heading h2, .lab-life-heading h2 { max-width: 930px; margin: 0; font-size: clamp(36px, 4.2vw, 60px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
-.funded-archive-heading .lede, .lab-life-heading .lede { max-width: 680px; margin: 20px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.lab-life-heading { display: grid; grid-template-columns: minmax(170px, .72fr) minmax(0, 2fr); gap: clamp(38px, 8vw, 120px); align-items: start; margin-bottom: 58px; }
+.lab-life-heading h2 { max-width: 930px; margin: 0; font-size: clamp(36px, 4.2vw, 60px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
+.lab-life-heading .lede { max-width: 680px; margin: 20px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .funded-period + .funded-period { margin-top: 76px; }
 .funded-period-heading { max-width: 920px; margin: 0 0 30px; font-size: clamp(28px, 2.9vw, 42px); font-weight: 600; letter-spacing: -.018em; line-height: 1.16; }
 .funded-role-group + .funded-role-group { margin-top: 42px; }
@@ -462,8 +462,8 @@ button, input, select { font: inherit; }
   .news-entry-title { font-size: clamp(17px, 4.8vw, 21px); }
   .news-external { grid-column: 1; }
   .news-entry-gallery { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .funded-archive-heading, .lab-life-heading { grid-template-columns: 1fr; gap: 20px; margin-bottom: 38px; }
-  .funded-archive-heading h2, .lab-life-heading h2 { font-size: clamp(30px, 8.4vw, 42px); }
+  .lab-life-heading { grid-template-columns: 1fr; gap: 20px; margin-bottom: 38px; }
+  .lab-life-heading h2 { font-size: clamp(30px, 8.4vw, 42px); }
   .funded-period + .funded-period { margin-top: 54px; }
   .funded-period-heading { margin-bottom: 23px; font-size: clamp(26px, 7.4vw, 34px); }
   .funded-role-group + .funded-role-group { margin-top: 31px; }
@@ -493,6 +493,10 @@ button, input, select { font: inherit; }
   .footer-contact a { overflow-wrap: anywhere; }
   .footer-bottom { flex-wrap: wrap; gap: 12px 18px; font-size: 12px; }
   .footer-bottom span { flex-basis: 100%; }
+}
+
+@media (min-width: 900px) {
+  body[data-v4-page="funded-projects"] .hero-copy { max-width: 780px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

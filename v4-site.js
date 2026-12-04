@@ -754,16 +754,8 @@ function renderFundedProjectsPage(data) {
   const content = el("div", "page-content");
   content.id = "page-content";
   const section = el("section", "section-pad funded-archive");
+  section.setAttribute("aria-label", "Funding record");
   const inner = el("div", "content-width");
-  const heading = el("div", "funded-archive-heading");
-  heading.append(sectionLabel("01", "Funding record"));
-  const headingCopy = el("div");
-  headingCopy.append(
-    el("h2", "", "Research supported across the years."),
-    el("p", "lede", "Project names, roles, periods and amounts are transcribed from the lab’s public funding archive."),
-  );
-  heading.append(headingCopy);
-  inner.append(heading);
 
   const items = data.items || [];
   const sections = [...new Set(items.map((item) => item.source_section))];
