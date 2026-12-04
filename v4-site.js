@@ -335,7 +335,7 @@ function renderResearchPage(research, publicationData) {
     const item = el("li", "research-sequence-item");
     const link = el("a", "research-sequence-link", undefined);
     link.href = `#${targets[indexNumber] || targets[targets.length - 1]}`;
-    link.append(el("span", "research-sequence-index", String(indexNumber + 1).padStart(2, "0")), el("span", "research-sequence-label", stage));
+    link.append(el("span", "research-sequence-label", stage));
     const arrow = el("span", "research-sequence-arrow", indexNumber === research.sequence.length - 1 ? "" : "→");
     arrow.setAttribute("aria-hidden", "true");
     item.append(link, arrow);
