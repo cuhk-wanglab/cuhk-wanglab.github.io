@@ -122,7 +122,7 @@ button, input, select { font: inherit; }
 
 /* Research story */
 .research-index { padding-block: 62px 66px; background: var(--night-2); }
-.research-index-head { display: grid; grid-template-columns: minmax(170px, .72fr) minmax(0, 2fr); gap: clamp(36px, 8vw, 120px); align-items: start; margin-bottom: 38px; }
+.research-index-head { display: grid; grid-template-columns: minmax(max-content, .72fr) minmax(0, 2fr); gap: clamp(36px, 8vw, 120px); align-items: start; margin-bottom: 38px; }
 .research-index-head h2 { max-width: 850px; margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 600; letter-spacing: -.014em; line-height: 1.22; }
 .research-sequence { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .research-sequence-item { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 16px 17px 0; border-bottom: 1px solid var(--line); }
@@ -354,15 +354,26 @@ button, input, select { font: inherit; }
 
 :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
 
+/* The index label column is sized to its content so "01 Research sequence" never
+   breaks into two lines; below 1100px the head stacks. The four-column stage list
+   only keeps every label (except the long "Cellular and molecular mechanisms" one)
+   on a single line from 1300px up, so it drops to two columns earlier. */
+@media (max-width: 1300px) {
+  .research-sequence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .research-index-head { grid-template-columns: 1fr; gap: 21px; }
+}
+
 @media (max-width: 1000px) {
   .page-hero h1 { font-size: clamp(46px, 8.2vw, 86px); }
-  .research-index-head, .people-intro, .members-heading, .alumni-heading, .publication-feature-heading, .publication-archive-heading, .news-archive-heading, .join-statement, .join-cta-inner, .contact-layout { grid-template-columns: 1fr; gap: 23px; }
+  .people-intro, .members-heading, .alumni-heading, .publication-feature-heading, .publication-archive-heading, .news-archive-heading, .join-statement, .join-cta-inner, .contact-layout { grid-template-columns: 1fr; gap: 23px; }
   .research-chapter-inner { gap: 42px; }
   .research-fact { grid-template-columns: 1fr; gap: 5px; }
   .theme-number { gap: 4px 10px; font-size: 15px; letter-spacing: .09em; }
   .research-text-only .research-chapter-inner { grid-template-columns: 1fr; }
   .research-text-only .research-chapter-copy { grid-column: 1; }
-  .research-sequence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pi-profile { grid-template-columns: minmax(230px, .8fr) minmax(0, 1.2fr); gap: 42px; }
   .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .members-heading { margin-bottom: 45px; }
