@@ -126,14 +126,14 @@ body[data-v4-page="fun"] .page-hero { min-height: 0; align-items: flex-start; }
   body[data-v4-page="publications"] .section-pad,
   body[data-v4-page="funded-projects"] .section-pad,
   body[data-v4-page="news"] .section-pad,
-  body[data-v4-page="fun"] .section-pad { padding-top: clamp(34px, 3.2vw, 50px); }
+  body[data-v4-page="fun"] .section-pad { padding-top: clamp(72px, 8.2vw, 122px); }
   /* The compact hero is much shorter than the homepage one, so sizing the tissue
      image by a percentage of its height makes it look tiny. Match the homepage
      proportion instead and let the hero crop it. */
   body[data-v4-page="publications"] .page-hero .hero-tissue,
   body[data-v4-page="funded-projects"] .page-hero .hero-tissue,
   body[data-v4-page="news"] .page-hero .hero-tissue,
-  body[data-v4-page="fun"] .page-hero .hero-tissue { top: 50%; height: auto; width: min(62vw, 920px); max-width: none; transform: translateY(-50%); -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 16%, #000 38%); mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 16%, #000 38%); }
+  body[data-v4-page="fun"] .page-hero .hero-tissue { top: 50%; height: auto; width: min(62vw, 920px); max-width: none; transform: translateY(-50%); -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 16%, #000 38%), linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 16%, #000 38%), linear-gradient(to bottom, #000 70%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
 }
 @media (max-width: 680px) {
   body[data-v4-page="publications"] .hero-content,
@@ -143,7 +143,7 @@ body[data-v4-page="fun"] .page-hero { min-height: 0; align-items: flex-start; }
   body[data-v4-page="publications"] .section-pad,
   body[data-v4-page="funded-projects"] .section-pad,
   body[data-v4-page="news"] .section-pad,
-  body[data-v4-page="fun"] .section-pad { padding-top: 42px; }
+  body[data-v4-page="fun"] .section-pad { padding-top: 56px; }
 }
 
 .section-label { display: flex; gap: 12px; align-items: baseline; margin: 0; color: var(--muted); font-size: 17px; letter-spacing: .1em; }
