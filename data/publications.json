@@ -1,6 +1,56 @@
 {
   "publications": [
     {
+      "id": "pub-2026-spatial-transcriptomic-mapping-of-anti-mda5-dermatomyositis-reveals-pe",
+      "title": "Spatial transcriptomic mapping of anti-MDA5 dermatomyositis reveals perivascular enrichment of type I interferon responses and immune activation",
+      "authors": "Yulong Qiao, Gexin Liu, Michael Tim-Yun Ong, Hao Sun, Ho So, Huating Wang",
+      "journal": "iScience",
+      "year": 2026,
+      "citation_year": 2026,
+      "legacy_year_group": "2026",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": "10.1016/j.isci.2026.118072",
+      "pubmed": null,
+      "pmc": null,
+      "featured": false,
+      "homepage_selected": false,
+      "order": 1,
+      "consortium_authors": null,
+      "links": [
+        {
+          "url": "https://doi.org/10.1016/j.isci.2026.118072",
+          "label": "Spatial transcriptomic mapping of anti-MDA5 dermatomyositis reveals perivascular enrichment of type I interferon responses and immune activation"
+        }
+      ]
+    },
+    {
+      "id": "pub-2026-niche-condensin-controls-stem-cell-differentiation-through-genome-arch",
+      "title": "Niche Condensin Controls Stem Cell Differentiation through Genome Architecture-Regulated Neuronal Gene Networks",
+      "authors": "Renjun Tu, Bo Duan, Zhaohua Ping, Qiang Sun, Qin Zhou, Tianyao Zhou, Zonglin He, Wenyue Zheng, Min Ren, Shiyuan Chen, Huating Wang, Ting Xie",
+      "journal": "Journal of Molecular Cell Biology",
+      "year": 2026,
+      "citation_year": 2026,
+      "legacy_year_group": "2026",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "doi": "10.1093/jmcb/mjag047",
+      "pubmed": null,
+      "pmc": null,
+      "featured": false,
+      "homepage_selected": false,
+      "order": 2,
+      "consortium_authors": null,
+      "links": [
+        {
+          "url": "https://doi.org/10.1093/jmcb/mjag047",
+          "label": "Niche Condensin Controls Stem Cell Differentiation through Genome Architecture-Regulated Neuronal Gene Networks"
+        }
+      ]
+    },
+    {
       "id": "pub-2026-carbp-pred-leveraging-protein-language-models-for-the-pr-1",
       "title": "caRBP-Pred: Leveraging Protein Language Models for the Prediction of Chromatin-Associated RNA-Binding Proteins",
       "authors": "Qiang Sun, Feng Yang, Hao Sun, Huating Wang, Xiaona Chen",
@@ -16,7 +66,7 @@
       "pmc": "PMC13336236",
       "featured": false,
       "homepage_selected": false,
-      "order": 1,
+      "order": 3,
       "consortium_authors": null,
       "links": [
         {
@@ -41,7 +91,7 @@
       "pmc": "PMC13149731",
       "featured": false,
       "homepage_selected": true,
-      "order": 2,
+      "order": 4,
       "consortium_authors": null,
       "links": [
         {
@@ -52,7 +102,7 @@
     },
     {
       "id": "pub-2026-in-vivo-systematic-detection-of-the-outcomes-of-crispr-c-3",
-      "title": "In vivo systematic detection of the outcomes of CRISPR-Cas9-mediated DNA repair in skeletal muscle stem cells",
+      "title": "In vivo systematic detection of the outcomes of CRISPR/Cas9 mediated DNA repair in skeletal muscle stem cells",
       "authors": "Liangqiang He, Yang Fu, Ziliu Wang, Qin Zhou, Hao Sun, Huating Wang",
       "journal": "Molecular Therapy",
       "year": 2026,
@@ -66,7 +116,7 @@
       "pmc": "PMC13330020",
       "featured": false,
       "homepage_selected": true,
-      "order": 3,
+      "order": 5,
       "consortium_authors": null,
       "links": [
         {
@@ -91,7 +141,7 @@
       "pmc": "PMC13172641",
       "featured": false,
       "homepage_selected": true,
-      "order": 4,
+      "order": 6,
       "consortium_authors": null,
       "links": [
         {
@@ -805,8 +855,8 @@
     },
     {
       "id": "pub-2022-sun-h-belmonte-jci-qu-j-xiang-ap-liu-gh-bmal1-moonlighti-6",
-      "title": "Sun H, Belmonte JCI, Qu J, Xiang AP, Liu GH; BMAL1 moonlighting as a gatekeeper for LINE1 repression and cellular senescence in primates.",
-      "authors": "Liang C, Ke Q, Liu Z, Ren J, Zhang W, Hu J, Wang Z, Chen H, Xia K, Lai X, Wang Q, Yang K, Li W, Wu Z, Wang C, Yan H, Jiang X, Ji Z, Ma M, Long X, Wang S, Wang H",
+      "title": "BMAL1 moonlighting as a gatekeeper for LINE1 repression and cellular senescence in primates.",
+      "authors": "Liang C, Ke Q, Liu Z, Ren J, Zhang W, Hu J, Wang Z, Chen H, Xia K, Lai X, Wang Q, Yang K, Li W, Wu Z, Wang C, Yan H, Jiang X, Ji Z, Ma M, Long X, Wang S, Wang H, Sun H, Belmonte JCI, Qu J, Xiang AP, Liu GH",
       "journal": "Nucleic Acids Res",
       "year": 2022,
       "citation_year": 2022,
@@ -1110,8 +1160,8 @@
     },
     {
       "id": "pub-2019-esteban-hao-sun-wang-h-myod-induced-enhancer-rna-interac-1",
-      "title": "Esteban, Hao Sun, Wang H, MyoD induced enhancer RNA interacts with hnRNPL to activate target gene transcription during myogenic differentiation.",
-      "authors": "Yu Zhao, Jiajian Zhou, Liangqiang He, Yuying Li, Jie Yuan, Kun Sun, Xiaona Chen, Xichen Bao, Miguel A",
+      "title": "MyoD induced enhancer RNA interacts with hnRNPL to activate target gene transcription during myogenic differentiation.",
+      "authors": "Yu Zhao, Jiajian Zhou, Liangqiang He, Yuying Li, Jie Yuan, Kun Sun, Xiaona Chen, Xichen Bao, Miguel A. Esteban, Hao Sun, Wang H",
       "journal": "Nat Commun",
       "year": 2019,
       "citation_year": 2019,
@@ -1329,26 +1379,6 @@
       "links": []
     },
     {
-      "id": "pub-2018-whole-genome-chromatin-ip-sequencing-chip-seq-in-skeleta-7",
-      "title": "Whole Genome Chromatin IP-Sequencing (ChIP-Seq) in Skeletal Muscle Cells.",
-      "authors": "So KK, Peng XL, Sun H, Wang H",
-      "journal": "Methods Mol Biol.",
-      "year": 2017,
-      "citation_year": 2017,
-      "legacy_year_group": "2017",
-      "volume": "1668",
-      "issue": null,
-      "pages": "15-25",
-      "doi": "10.1007/978-1-4939-7283-8_2",
-      "pubmed": "28842899",
-      "pmc": null,
-      "featured": false,
-      "homepage_selected": false,
-      "order": 7,
-      "consortium_authors": null,
-      "links": []
-    },
-    {
       "id": "pub-2017-downregulation-of-tyrosine-threonine-kinase-inhibits-tum-1",
       "title": "Downregulation of tyrosine threonine kinase inhibits tumor growth via G2/M arrest in human endometrioid endometrial adenocarcinoma.",
       "authors": "Zhang J, Jiang Y, Zhao Y, Wang W, Xie Y, Wang H, Yang Y",
@@ -1364,7 +1394,7 @@
       "pmc": null,
       "featured": false,
       "homepage_selected": false,
-      "order": 1,
+      "order": 2,
       "consortium_authors": null,
       "links": []
     },
@@ -1384,7 +1414,7 @@
       "pmc": null,
       "featured": false,
       "homepage_selected": false,
-      "order": 2,
+      "order": 3,
       "consortium_authors": null,
       "links": []
     },
@@ -1404,7 +1434,7 @@
       "pmc": null,
       "featured": false,
       "homepage_selected": false,
-      "order": 3,
+      "order": 4,
       "consortium_authors": null,
       "links": []
     },
@@ -1424,7 +1454,7 @@
       "pmc": null,
       "featured": false,
       "homepage_selected": false,
-      "order": 4,
+      "order": 5,
       "consortium_authors": null,
       "links": []
     },
@@ -1444,7 +1474,7 @@
       "pmc": null,
       "featured": false,
       "homepage_selected": false,
-      "order": 5,
+      "order": 6,
       "consortium_authors": null,
       "links": []
     },
@@ -1464,13 +1494,13 @@
       "pmc": null,
       "featured": false,
       "homepage_selected": false,
-      "order": 6,
+      "order": 7,
       "consortium_authors": null,
       "links": []
     },
     {
       "id": "pub-2017-bioinformatics-for-novel-long-intergenic-noncoding-rna-l-7",
-      "title": "Bioinformatics for Novel Long Intergenic Noncoding RNA (lincRNA) Identification in Skeletal Muscle Cells. Peng X, Sun K, Zhou J, Sun H, Wang H.",
+      "title": "Bioinformatics for Novel Long Intergenic Noncoding RNA (lincRNA) Identification in Skeletal Muscle Cells.",
       "authors": "Peng X, Sun K, Zhou J, Sun H, Wang H",
       "journal": "Methods Mol Biol.",
       "year": 2017,
@@ -1484,7 +1514,27 @@
       "pmc": null,
       "featured": false,
       "homepage_selected": false,
-      "order": 7,
+      "order": 8,
+      "consortium_authors": null,
+      "links": []
+    },
+    {
+      "id": "pub-2018-whole-genome-chromatin-ip-sequencing-chip-seq-in-skeleta-7",
+      "title": "Whole Genome Chromatin IP-Sequencing (ChIP-Seq) in Skeletal Muscle Cells.",
+      "authors": "So KK, Peng XL, Sun H, Wang H",
+      "journal": "Methods Mol Biol.",
+      "year": 2017,
+      "citation_year": 2017,
+      "legacy_year_group": "2017",
+      "volume": "1668",
+      "issue": null,
+      "pages": "15-25",
+      "doi": "10.1007/978-1-4939-7283-8_2",
+      "pubmed": "28842899",
+      "pmc": null,
+      "featured": false,
+      "homepage_selected": false,
+      "order": 9,
       "consortium_authors": null,
       "links": []
     },
