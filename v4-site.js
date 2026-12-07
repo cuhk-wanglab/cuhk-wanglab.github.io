@@ -170,7 +170,6 @@ const heroCopy = {
   publications: {
     lines: ["Publications"],
     kicker: "Wang Lab · Publications",
-    cue: "Browse the archive",
     intro: "Published work from the Wang Lab across skeletal muscle biology, regeneration, aging and related methods.",
   },
   news: {
