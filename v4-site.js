@@ -182,7 +182,6 @@ const heroCopy = {
   "funded-projects": {
     lines: ["Supported", "Research"],
     kicker: "Wang Lab · Funded Projects",
-    cue: "Explore funding records",
     intro: "A record of competitive grants and collaborative research projects listed by the Wang Lab.",
   },
   fun: {
@@ -224,13 +223,18 @@ function renderHero(page, intro) {
   });
   content.append(kicker, title);
   if (intro) content.append(el("p", "hero-copy", intro));
-  const cue = el("a", "hero-cue");
-  cue.href = config.cueHref || "#page-content";
-  cue.append(el("span", "", config.cue));
-  const cueArrow = el("span", "", config.cueHref ? "→" : "↓");
-  cueArrow.setAttribute("aria-hidden", "true");
-  cue.append(cueArrow);
-  hero.append(glow, tissue, content, cue);
+  hero.append(glow, tissue, content);
+  // The scroll cue is optional: pages whose content is self-evident (for example
+  // a plain funding record) omit it entirely.
+  if (config.cue) {
+    const cue = el("a", "hero-cue");
+    cue.href = config.cueHref || "#page-content";
+    cue.append(el("span", "", config.cue));
+    const cueArrow = el("span", "", config.cueHref ? "→" : "↓");
+    cueArrow.setAttribute("aria-hidden", "true");
+    cue.append(cueArrow);
+    hero.append(cue);
+  }
   return hero;
 }
 
