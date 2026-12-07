@@ -188,7 +188,7 @@ const heroCopy = {
     intro: "Research, events and milestones from the Wang Lab community.",
   },
   "funded-projects": {
-    lines: ["Research,", "Supported"],
+    lines: ["Supported", "Research"],
     kicker: "Wang Lab · Funded Projects",
     cue: "Explore funding records",
     intro: "A record of competitive grants and collaborative research projects listed by the Wang Lab.",
