@@ -72,7 +72,7 @@ function renderHeader(currentPage) {
   links.forEach(([label, href, key]) => {
     const link = el("a", "", label);
     link.href = href;
-    if (currentPage === key) link.setAttribute("aria-current", "page");
+    if (currentPage === key || (currentPage === "publications-full-list" && key === "publications")) link.setAttribute("aria-current", "page");
     nav.append(link);
   });
   const join = el("a", "nav-join");
@@ -170,8 +170,16 @@ const heroCopy = {
   publications: {
     lines: ["Publications"],
     kicker: "Wang Lab · Publications",
-    cue: "Browse the archive",
+    cue: "Explore the full list",
+    cueHref: "/publications/full-list/",
     intro: "Published work from the Wang Lab across skeletal muscle biology, regeneration, aging and related methods.",
+  },
+  "publications-full-list": {
+    lines: ["Full List"],
+    kicker: "Wang Lab · Publications",
+    cue: "Back to publications",
+    cueHref: "/publications/",
+    intro: "Every article, review and protocol in the Wang Lab archive, listed by year.",
   },
   news: {
     lines: ["News & Updates"],
@@ -225,9 +233,9 @@ function renderHero(page, intro) {
   content.append(kicker, title);
   if (intro) content.append(el("p", "hero-copy", intro));
   const cue = el("a", "hero-cue");
-  cue.href = "#page-content";
+  cue.href = config.cueHref || "#page-content";
   cue.append(el("span", "", config.cue));
-  const cueArrow = el("span", "", "↓");
+  const cueArrow = el("span", "", config.cueHref ? "→" : "↓");
   cueArrow.setAttribute("aria-hidden", "true");
   cue.append(cueArrow);
   hero.append(glow, tissue, content, cue);
@@ -675,6 +683,93 @@ function renderPublicationsPage(data) {
   return content;
 }
 
+// The lab name is set in a heavier weight wherever it appears in an author list,
+// matching the way the legacy publication page marked the corresponding author.
+function appendAuthorList(target, authors) {
+  const text = String(authors || "Author details unavailable in the source record.");
+  const marker = "Huating Wang";
+  if (!text.includes(marker)) {
+    target.textContent = text;
+    return;
+  }
+  text.split(marker).forEach((chunk, index) => {
+    if (index) target.append(el("strong", "", marker));
+    if (chunk) appendText(target, chunk);
+  });
+}
+
+function fullListYearGroups(records) {
+  const groups = new Map();
+  records.forEach((record) => {
+    const label = String(record.legacy_year_group || record.year || "Year not listed");
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(record);
+  });
+  return [...groups.entries()]
+    .sort(([left], [right]) => {
+      const leftYear = /^\d{4}$/.test(left) ? Number(left) : -Infinity;
+      const rightYear = /^\d{4}$/.test(right) ? Number(right) : -Infinity;
+      if (leftYear !== rightYear) return rightYear - leftYear;
+      return left.localeCompare(right);
+    })
+    .map(([label, items]) => ({ label, items: items.sort((a, b) => (a.order || 0) - (b.order || 0)) }));
+}
+
+function renderFullListPage(data) {
+  const records = data.publications || [];
+  const content = el("div", "page-content");
+  content.id = "page-content";
+  const section = el("section", "section-pad full-list");
+  section.setAttribute("aria-label", "Complete publication list");
+  const inner = el("div", "content-width full-list-inner");
+  const summary = el("p", "full-list-summary", `${records.length} records, newest first. Every entry links to its DOI where one is listed.`);
+  inner.append(summary);
+  fullListYearGroups(records).forEach(({ label, items }, index) => {
+    const group = el("section", "full-list-year");
+    const heading = el("h2", "full-list-year-heading", label);
+    heading.id = `full-list-year-${index}`;
+    group.setAttribute("aria-labelledby", heading.id);
+    const yearColumn = el("div", "full-list-year-column");
+    yearColumn.append(heading);
+    const list = el("ol", "full-list-entries");
+    items.forEach((record) => {
+      const entry = el("li", "full-list-entry");
+      const authors = el("p", "full-list-authors");
+      appendAuthorList(authors, record.authors);
+      const title = el("h3", "full-list-title");
+      const link = externalLink(safePublicationUrl(record), `${record.title} ↗`);
+      if (link) title.append(link);
+      else title.textContent = record.title;
+      const source = el("p", "full-list-source");
+      source.append(el("span", "full-list-journal", record.journal || "Journal not listed"));
+      const yearText = record.citation_year || record.year;
+      if (yearText) source.append(el("span", "full-list-year-text", String(yearText)));
+      if (record.doi) source.append(el("span", "full-list-doi", `DOI: ${record.doi}`));
+      entry.append(authors, title, source);
+      if (Array.isArray(record.consortium_authors) && record.consortium_authors.length) {
+        const details = el("details", "full-list-consortium");
+        details.append(el("summary", "", "Consortium members"));
+        const members = el("ul", "full-list-consortium-list");
+        record.consortium_authors.forEach((line) => members.append(el("li", "", line)));
+        details.append(members);
+        entry.append(details);
+      }
+      list.append(entry);
+    });
+    group.append(yearColumn, list);
+    inner.append(group);
+  });
+  const back = el("p", "full-list-back");
+  const backLink = el("a", "section-link");
+  backLink.href = "/publications/";
+  backLink.append(document.createTextNode("Back to publications"), el("span", "", "↖"));
+  back.append(backLink);
+  inner.append(back);
+  section.append(inner);
+  content.append(section);
+  return content;
+}
+
 function newsDateTime(record) {
   const year = String(record.year || "");
   return /^\d{4}$/.test(year) ? year : undefined;
@@ -959,6 +1054,9 @@ async function start() {
     } else if (page === "publications") {
       const publicationData = await readJSON("/data/publications.json");
       content = renderPublicationsPage(publicationData);
+    } else if (page === "publications-full-list") {
+      const publicationData = await readJSON("/data/publications.json");
+      content = renderFullListPage(publicationData);
     } else if (page === "news") {
       const news = await readJSON("/data/news.json");
       content = renderNewsPage(news);
