@@ -176,7 +176,6 @@ const heroCopy = {
   news: {
     lines: ["News & Updates"],
     kicker: "Wang Lab · News archive",
-    cue: "Browse the archive",
     intro: "Research, events and milestones from the Wang Lab community.",
   },
   "funded-projects": {
@@ -709,14 +708,8 @@ function renderNewsPage(data) {
   const content = el("div", "page-content");
   content.id = "page-content";
   const section = el("section", "section-pad news-archive");
-  section.setAttribute("aria-labelledby", "news-archive-title");
+  section.setAttribute("aria-label", "News archive");
   const inner = el("div", "content-width");
-  const head = el("div", "news-archive-heading");
-  head.append(sectionLabel("01", "Archive"));
-  const title = el("h2", "", "From the Wang Lab community.");
-  title.id = "news-archive-title";
-  head.append(title);
-  inner.append(head);
   years.forEach((year) => {
     const group = el("section", "news-year-group");
     group.id = `news-${year}`;
