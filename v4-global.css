@@ -208,17 +208,8 @@ button, input, select { font: inherit; }
 .alumni-affiliation { grid-column: 2; color: var(--faint); }
 
 /* Publications */
-.publication-featured { background: #10202c; }
-.publication-feature-heading { margin-bottom: 34px; }
-.publication-highlight-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(38px, 7vw, 94px); margin: 0; padding: 0; list-style: none; }
-.publication-highlight-entry { min-width: 0; padding-top: 21px; border-top: 1px solid var(--line); }
-.publication-highlight-title { max-width: 620px; margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 600; letter-spacing: -.014em; line-height: 1.22; }
-.publication-highlight-title a { text-decoration-color: rgba(255,255,255,.28); text-underline-offset: 4px; overflow-wrap: anywhere; }
-.publication-highlight-title a:hover, .publication-highlight-title a:focus-visible { text-decoration-color: var(--accent); }
 .publication-authors { margin: 13px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
-.publication-abstract-details { margin-top: 18px; border-top: 1px solid var(--line); }
-.publication-abstract-details summary, .publication-consortium summary { width: fit-content; padding: 11px 0 0; color: #e0e7e9; font-size: 12.5px; cursor: pointer; }
-.publication-abstract { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.publication-authors strong { color: #eef3f6; font-weight: 600; }
 .publication-archive { background: var(--night); }
 .publication-archive-heading { margin-bottom: 28px; }
 .publication-controls { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px; align-items: end; margin: 0 0 25px; }
@@ -237,35 +228,11 @@ button, input, select { font: inherit; }
 .publication-record-title a:hover, .publication-record-title a:focus-visible { text-decoration-color: var(--accent); }
 .publication-record .publication-authors { grid-column: 2; margin: -3px 0 0; font-size: 12.5px; }
 .publication-consortium { grid-column: 2; margin-top: -4px; }
+.publication-consortium summary { width: fit-content; padding: 11px 0 0; color: #e0e7e9; font-size: 12.5px; cursor: pointer; }
 .publication-consortium .publication-authors { margin-top: 9px; }
 .publication-record-links { display: flex; grid-column: 2; flex-wrap: wrap; gap: 8px 17px; margin-top: -3px; }
 .doi-link { color: #e3e9eb; font-size: 12.5px; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .doi-link:hover, .doi-link:focus-visible { color: white; text-decoration-color: var(--accent); }
-
-/* Full publication list */
-.full-list { background: var(--night); }
-.full-list-inner { display: grid; }
-.full-list-summary { margin: 0 0 38px; color: var(--faint); font-size: 17px; line-height: 1.45; }
-.full-list-year { display: grid; grid-template-columns: minmax(140px, .45fr) minmax(0, 2fr); gap: clamp(26px, 6vw, 86px); padding: 38px 0 44px; border-top: 1px solid var(--line); }
-.full-list-year-column { min-width: 0; }
-.full-list-year-heading { position: sticky; top: 104px; margin: 0; color: #edf2f4; font-size: clamp(26px, 2.5vw, 36px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
-.full-list-entries { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
-.full-list-entry { display: grid; gap: 7px; }
-.full-list-authors { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-.full-list-authors strong { color: #eef3f6; font-weight: 600; }
-.full-list-title { margin: 0; font-size: clamp(17px, 1.35vw, 19px); font-weight: 500; letter-spacing: -.005em; line-height: 1.5; }
-.full-list-title a { color: #f2f6f7; text-decoration-color: rgba(255,255,255,.22); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.full-list-title a:hover, .full-list-title a:focus-visible { text-decoration-color: var(--accent); }
-.full-list-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; color: var(--faint); font-size: 14px; line-height: 1.5; }
-.full-list-journal { color: #cfd9de; font-size: 17px; font-weight: 500; }
-.full-list-year-text, .full-list-doi { font-size: 13px; }
-.full-list-consortium { margin-top: 2px; }
-.full-list-consortium summary { width: fit-content; color: #cfd9de; font-size: 13px; cursor: pointer; }
-.full-list-consortium-list { margin: 10px 0 0; padding-left: 18px; color: var(--faint); font-size: 13px; line-height: 1.6; columns: 2; column-gap: 32px; }
-.full-list-back { margin: 54px 0 0; padding-top: 26px; border-top: 1px solid var(--line); }
-body[data-v4-page="publications-full-list"] .page-hero { min-height: clamp(400px, 46svh, 500px); }
-body[data-v4-page="publications-full-list"] .hero-content { padding-block: 74px 58px; }
-body[data-v4-page="publications-full-list"] .page-hero h1 { font-size: clamp(48px, 5.6vw, 82px); }
 
 /* News archive */
 .news-archive { background: var(--night); }
@@ -468,9 +435,6 @@ body[data-v4-page="publications-full-list"] .page-hero h1 { font-size: clamp(48p
   .alumni-heading { margin-bottom: 28px; }
   .alumni-list { grid-template-columns: 1fr; }
   .alumni-entry { grid-template-columns: minmax(105px, .8fr) minmax(0, 1.2fr); gap: 9px; }
-  .publication-feature-heading { margin-bottom: 26px; }
-  .publication-highlight-list { grid-template-columns: 1fr; gap: 34px; }
-  .publication-highlight-title { font-size: clamp(21px, 6vw, 26px); }
   .publication-controls { grid-template-columns: 1fr; gap: 14px; }
   .publication-year-group + .publication-year-group { margin-top: 62px; }
   .publication-year-heading { font-size: clamp(34px, 9vw, 52px); }
@@ -479,12 +443,6 @@ body[data-v4-page="publications-full-list"] .page-hero h1 { font-size: clamp(48p
   .publication-record-title { font-size: clamp(17px, 4.8vw, 21px); }
   .publication-record .publication-authors { margin-top: 0; }
   .publication-record-links { margin-top: 1px; }
-  .full-list-summary { margin-bottom: 28px; font-size: 16px; }
-  .full-list-year { grid-template-columns: 1fr; gap: 17px; padding: 30px 0 34px; }
-  .full-list-year-heading { position: static; font-size: 26px; }
-  .full-list-entries { gap: 24px; }
-  .full-list-journal { font-size: 16px; }
-  .full-list-consortium-list { columns: 1; }
   .news-archive-heading { margin-bottom: 36px; }
   .news-year-group { grid-template-columns: 1fr; gap: 17px; }
   .news-year-group + .news-year-group { margin-top: 54px; }

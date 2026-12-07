@@ -72,7 +72,7 @@ function renderHeader(currentPage) {
   links.forEach(([label, href, key]) => {
     const link = el("a", "", label);
     link.href = href;
-    if (currentPage === key || (currentPage === "publications-full-list" && key === "publications")) link.setAttribute("aria-current", "page");
+    if (currentPage === key) link.setAttribute("aria-current", "page");
     nav.append(link);
   });
   const join = el("a", "nav-join");
@@ -170,16 +170,8 @@ const heroCopy = {
   publications: {
     lines: ["Publications"],
     kicker: "Wang Lab · Publications",
-    cue: "Explore the full list",
-    cueHref: "/publications/full-list/",
+    cue: "Browse the archive",
     intro: "Published work from the Wang Lab across skeletal muscle biology, regeneration, aging and related methods.",
-  },
-  "publications-full-list": {
-    lines: ["Full List"],
-    kicker: "Wang Lab · Publications",
-    cue: "Back to publications",
-    cueHref: "/publications/",
-    intro: "Every article, review and protocol in the Wang Lab archive, listed by year.",
   },
   news: {
     lines: ["News & Updates"],
@@ -507,22 +499,6 @@ function safePublicationUrl(record) {
   }
 }
 
-function renderPublicationHighlight(record, highlight) {
-  const item = el("li", "publication-highlight-entry");
-  item.append(el("p", "publication-meta", `${record.legacy_year_group || record.year} · ${record.journal || "Journal metadata unavailable"}`));
-  const heading = el("h3", "publication-highlight-title");
-  const link = externalLink(safePublicationUrl(record), `${record.title} ↗`);
-  if (link) heading.append(link);
-  else heading.textContent = record.title;
-  item.append(heading, el("p", "publication-authors", record.authors || "Author details unavailable in source record."));
-  if (highlight?.abstract) {
-    const details = el("details", "publication-abstract-details");
-    details.append(el("summary", "", "Abstract from the legacy page"), el("p", "publication-abstract", highlight.abstract));
-    item.append(details);
-  }
-  return item;
-}
-
 function publicationRecordSearchText(record) {
   const consortium = Array.isArray(record.consortium_authors) ? record.consortium_authors.join(" ") : record.consortium_authors;
   return [record.title, record.authors, consortium, record.journal, record.doi, record.pubmed, record.pmc, record.legacy_record]
@@ -541,7 +517,11 @@ function renderPublicationRecord(record) {
   if (link) title.append(link);
   else title.textContent = record.title;
   item.append(title);
-  if (record.authors) item.append(el("p", "publication-authors", record.authors));
+  if (record.authors) {
+    const authors = el("p", "publication-authors");
+    appendAuthorList(authors, record.authors);
+    item.append(authors);
+  }
   if (record.consortium_authors && record.consortium_authors !== record.authors) {
     const consortium = el("details", "publication-consortium");
     consortium.append(el("summary", "", "Consortium author record"));
@@ -606,37 +586,14 @@ function renderPublicationArchive(records, select) {
 
 function renderPublicationsPage(data) {
   const records = data.publications || [];
-  const highlights = data.highlights || [];
-  const highlightByDoi = new Map(highlights.map((highlight) => [highlight.doi, highlight]));
-  const featuredResearchDoiOrder = [
-    "10.1016/j.ymthe.2026.04.032",
-    "10.1038/s41467-025-61403-y",
-    "10.1038/s41467-025-56474-w",
-    "10.1186/s13059-025-03753-w",
-  ];
   const content = el("div", "page-content");
   content.id = "page-content";
-
-  const featuredSection = el("section", "section-pad publication-featured");
-  featuredSection.setAttribute("aria-label", "Featured research");
-  const featuredInner = el("div", "content-width");
-  const featureHead = el("div", "publication-feature-heading");
-  featureHead.append(sectionLabel("01", "Featured research"));
-  const featureList = el("ol", "publication-highlight-list");
-  const recordByDoi = new Map(records.map((record) => [record.doi, record]));
-  featuredResearchDoiOrder.forEach((doi) => {
-    const record = recordByDoi.get(doi);
-    if (record) featureList.append(renderPublicationHighlight(record, highlightByDoi.get(doi)));
-  });
-  featuredInner.append(featureHead, featureList);
-  featuredSection.append(featuredInner);
-  content.append(featuredSection);
 
   const archive = el("section", "section-pad publication-archive");
   archive.setAttribute("aria-label", "Complete archive");
   const archiveInner = el("div", "content-width");
   const archiveHead = el("div", "publication-archive-heading");
-  archiveHead.append(sectionLabel("02", "Complete archive"));
+  archiveHead.append(sectionLabel("01", "Complete archive"));
   const controls = el("div", "publication-controls");
   const searchLabel = el("label", "field-label", "Search publications");
   const search = el("input", "publication-search");
@@ -696,78 +653,6 @@ function appendAuthorList(target, authors) {
     if (index) target.append(el("strong", "", marker));
     if (chunk) appendText(target, chunk);
   });
-}
-
-function fullListYearGroups(records) {
-  const groups = new Map();
-  records.forEach((record) => {
-    const label = String(record.legacy_year_group || record.year || "Year not listed");
-    if (!groups.has(label)) groups.set(label, []);
-    groups.get(label).push(record);
-  });
-  return [...groups.entries()]
-    .sort(([left], [right]) => {
-      const leftYear = /^\d{4}$/.test(left) ? Number(left) : -Infinity;
-      const rightYear = /^\d{4}$/.test(right) ? Number(right) : -Infinity;
-      if (leftYear !== rightYear) return rightYear - leftYear;
-      return left.localeCompare(right);
-    })
-    .map(([label, items]) => ({ label, items: items.sort((a, b) => (a.order || 0) - (b.order || 0)) }));
-}
-
-function renderFullListPage(data) {
-  const records = data.publications || [];
-  const content = el("div", "page-content");
-  content.id = "page-content";
-  const section = el("section", "section-pad full-list");
-  section.setAttribute("aria-label", "Complete publication list");
-  const inner = el("div", "content-width full-list-inner");
-  const summary = el("p", "full-list-summary", `${records.length} records, newest first. Every entry links to its DOI where one is listed.`);
-  inner.append(summary);
-  fullListYearGroups(records).forEach(({ label, items }, index) => {
-    const group = el("section", "full-list-year");
-    const heading = el("h2", "full-list-year-heading", label);
-    heading.id = `full-list-year-${index}`;
-    group.setAttribute("aria-labelledby", heading.id);
-    const yearColumn = el("div", "full-list-year-column");
-    yearColumn.append(heading);
-    const list = el("ol", "full-list-entries");
-    items.forEach((record) => {
-      const entry = el("li", "full-list-entry");
-      const authors = el("p", "full-list-authors");
-      appendAuthorList(authors, record.authors);
-      const title = el("h3", "full-list-title");
-      const link = externalLink(safePublicationUrl(record), `${record.title} ↗`);
-      if (link) title.append(link);
-      else title.textContent = record.title;
-      const source = el("p", "full-list-source");
-      source.append(el("span", "full-list-journal", record.journal || "Journal not listed"));
-      const yearText = record.citation_year || record.year;
-      if (yearText) source.append(el("span", "full-list-year-text", String(yearText)));
-      if (record.doi) source.append(el("span", "full-list-doi", `DOI: ${record.doi}`));
-      entry.append(authors, title, source);
-      if (Array.isArray(record.consortium_authors) && record.consortium_authors.length) {
-        const details = el("details", "full-list-consortium");
-        details.append(el("summary", "", "Consortium members"));
-        const members = el("ul", "full-list-consortium-list");
-        record.consortium_authors.forEach((line) => members.append(el("li", "", line)));
-        details.append(members);
-        entry.append(details);
-      }
-      list.append(entry);
-    });
-    group.append(yearColumn, list);
-    inner.append(group);
-  });
-  const back = el("p", "full-list-back");
-  const backLink = el("a", "section-link");
-  backLink.href = "/publications/";
-  backLink.append(document.createTextNode("Back to publications"), el("span", "", "↖"));
-  back.append(backLink);
-  inner.append(back);
-  section.append(inner);
-  content.append(section);
-  return content;
 }
 
 function newsDateTime(record) {
@@ -1054,9 +939,6 @@ async function start() {
     } else if (page === "publications") {
       const publicationData = await readJSON("/data/publications.json");
       content = renderPublicationsPage(publicationData);
-    } else if (page === "publications-full-list") {
-      const publicationData = await readJSON("/data/publications.json");
-      content = renderFullListPage(publicationData);
     } else if (page === "news") {
       const news = await readJSON("/data/news.json");
       content = renderNewsPage(news);
