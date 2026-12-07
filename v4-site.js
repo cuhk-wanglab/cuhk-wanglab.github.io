@@ -29,7 +29,7 @@ function externalLink(url, label, className = "") {
 // JSON with a long max-age, so a ?v= on the stylesheet alone never refreshes
 // content data. The version is appended to every data request and the cache is
 // bypassed, which makes content edits land immediately.
-const DATA_VERSION = "20261207-1";
+const DATA_VERSION = "20261207-2";
 
 async function readJSON(path) {
   const separator = path.includes("?") ? "&" : "?";
