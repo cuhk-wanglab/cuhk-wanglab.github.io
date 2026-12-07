@@ -187,7 +187,6 @@ const heroCopy = {
   fun: {
     lines: ["The Lab,", "Beyond the Bench"],
     kicker: "Wang Lab · Fun",
-    cue: "Explore lab life",
     intro: "Field trips, celebrations and shared moments from the Wang Lab photo archive.",
   },
   "join-us": {
@@ -776,53 +775,73 @@ function renderFunPage(data) {
   const content = el("div", "page-content");
   content.id = "page-content";
   const section = el("section", "section-pad lab-life-archive");
-  section.setAttribute("aria-labelledby", "lab-life-title");
-  const inner = el("div", "content-width");
-  const heading = el("div", "lab-life-heading");
-  heading.append(sectionLabel("01", "Fun / Lab life"));
-  const headingCopy = el("div");
-  const title = el("h2", "", "Good science, good company.");
-  title.id = "lab-life-title";
-  headingCopy.append(title, el("p", "lede", "A photo archive of Wang Lab outings, celebrations and shared moments. Select any image to open it larger."));
-  heading.append(headingCopy);
-  const albums = el("div", "lab-album-list");
-  (data.albums || []).forEach((album) => {
-    const item = el("article", "lab-album");
-    const albumHeading = el("div", "lab-album-heading");
-    if (album.year) albumHeading.append(el("p", "lab-album-year", album.year));
-    albumHeading.append(el("h3", "lab-album-title", album.title));
-    const photos = album.photos?.length ? album.photos : (album.src ? [{ src: album.src, alt: album.alt }] : []);
-    if (photos.length) albumHeading.append(el("span", "lab-album-count", `${photos.length} photos`));
-    item.append(albumHeading);
+  section.setAttribute("aria-label", "Lab life photo archive");
+  const inner = el("div", "content-width lab-life-years");
 
-    if (photos.length) {
-      const photoGrid = el("div", "lab-album-photos");
-      photoGrid.setAttribute("aria-label", `Photos from ${album.title}`);
-      photos.forEach((photo, index) => {
-        const link = el("a", "lab-album-photo");
-        link.href = photo.src;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", `Open photo ${index + 1} of ${photos.length} from ${album.title}`);
-        const image = el("img");
-        image.src = photo.src;
-        image.alt = photo.alt || `${album.title} — photo ${index + 1}`;
-        image.loading = "lazy";
-        image.decoding = "async";
-        link.append(image);
-        photoGrid.append(link);
-      });
-      item.append(photoGrid);
-    } else if (album.external_url) {
-      const slideshow = externalLink(album.external_url, "View birthday slideshow ↗");
-      if (slideshow) {
-        slideshow.className = "lab-album-external";
-        item.append(slideshow);
-      }
-    }
-    albums.append(item);
+  // Group the photo archive by year so the page reads as one chronological
+  // stream of events, with a single modest caption per album.
+  const years = new Map();
+  (data.albums || []).forEach((album) => {
+    const photos = album.photos?.length ? album.photos : (album.src ? [{ src: album.src, alt: album.alt }] : []);
+    const label = String(album.year || "Undated");
+    if (!photos.length && !album.external_url) return;
+    if (!years.has(label)) years.set(label, []);
+    years.get(label).push({ album, photos });
   });
-  inner.append(heading, albums);
+
+  [...years.keys()]
+    .sort((a, b) => {
+      if (a === "Undated") return 1;
+      if (b === "Undated") return -1;
+      return Number(b) - Number(a);
+    })
+    .forEach((label) => {
+      const group = el("section", "lab-life-year");
+      const column = el("div", "lab-life-year-column");
+      const heading = el("h2", "lab-life-year-heading", label);
+      heading.id = `lab-life-${yearSlug(label)}`;
+      group.setAttribute("aria-labelledby", heading.id);
+      column.append(heading);
+      const body = el("div", "lab-life-year-body");
+
+      years.get(label).forEach(({ album, photos }) => {
+        const item = el("article", "lab-album");
+        const eventName = String(album.title || "").replace(/\b(?:19|20)\d{2}\b/g, " ").replace(/\s{2,}/g, " ").replace(/\s+([,;&])/g, "$1").trim();
+        const title = el("h3", "lab-album-title", eventName || album.title);
+        item.append(title);
+
+        if (photos.length) {
+          const photoGrid = el("div", "lab-album-photos");
+          photoGrid.setAttribute("aria-label", `Photos from ${album.title}`);
+          photos.forEach((photo, index) => {
+            const link = el("a", "lab-album-photo");
+            link.href = photo.src;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.setAttribute("aria-label", `Open photo ${index + 1} of ${photos.length} from ${album.title}`);
+            const image = el("img");
+            image.src = photo.src;
+            image.alt = photo.alt || `${album.title} — photo ${index + 1}`;
+            image.loading = "lazy";
+            image.decoding = "async";
+            link.append(image);
+            photoGrid.append(link);
+          });
+          item.append(photoGrid);
+        } else if (album.external_url) {
+          const slideshow = externalLink(album.external_url, "View birthday slideshow ↗");
+          if (slideshow) {
+            slideshow.className = "lab-album-external";
+            item.append(slideshow);
+          }
+        }
+        body.append(item);
+      });
+
+      group.append(column, body);
+      inner.append(group);
+    });
+
   section.append(inner);
   content.append(section);
   return content;
